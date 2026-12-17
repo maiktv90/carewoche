@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Carewoche · Your Mac is busy. Carewoche knows why.</title>
+  <meta name="description" content="A free, open source menu bar app for developer Macs. It explains what eats CPU, RAM and disk, finds secrets lying around in plain text and checks your backup. Local only, no network.">
+  <link rel="canonical" href="https://carewoche.app/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://carewoche.app/">
+  <meta property="og:title" content="Carewoche · Your Mac is busy. Carewoche knows why.">
+  <meta property="og:description" content="Open source menu bar app that explains your developer Mac: resource hogs, stale caches, plaintext secrets, missing backups. Local only.">
+  <meta property="og:image" content="https://carewoche.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="scene.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#" aria-label="Carewoche home">
+      <img src="favicon.svg" alt="" width="24" height="24">
+      <span>Carewoche</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#what">What it checks</a>
+      <a href="#trust">Privacy</a>
+      <a href="#install">Install</a>
+      <a class="button button--small" href="https://github.com/maiktv90/carewoche">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Free and open source · for developer Macs</p>
+      <h1 id="hero-title">Your Mac is busy.<br><span>Carewoche knows why.</span></h1>
+      <p class="lead">A menu bar app that tells you which build eats your RAM, which cache fills your disk and which secret lies in your Downloads. Then it helps you fix it. Everything stays on your Mac.</p>
+
+      <div class="stage">
+        <div class="scene" data-state="chaos">
+          <div class="wallpaper" aria-hidden="true"></div>
+
+          <div class="menubar">
+            <span class="menubar__left" aria-hidden="true"><b>Terminal</b> Shell Edit View Window</span>
+            <span class="menubar__right">
+              <span class="menubar__cpu" aria-hidden="true">CPU <b data-cpu>761%</b></span>
+              <button class="carewoche-item" type="button" aria-expanded="false" aria-controls="panel" data-trigger>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10v-6z"/><path class="tick" d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+                <span>Carewoche</span>
+              </button>
+              <span class="menubar__clock" aria-hidden="true">Thu 14:32</span>
+            </span>
+          </div>
+
+          <p class="hint" aria-hidden="true">Click to calm it down</p>
+
+          <div class="windows" aria-hidden="true">
+
+            <div class="window window--activity" data-i="1">
+              <div class="window__bar"><i></i><i></i><i></i><span>Activity</span></div>
+              <table>
+                <tr><td>java</td><td class="hot">761 %</td><td>7.1 GB</td></tr>
+                <tr><td>WebKit.GPU</td><td class="hot">99 %</td><td>1.2 GB</td></tr>
+                <tr><td>java</td><td class="hot">98 %</td><td>1.5 GB</td></tr>
+                <tr><td>Docker Helper</td><td>91 %</td><td>5.9 GB</td></tr>
+                <tr><td>node</td><td>54 %</td><td>1.6 GB</td></tr>
+                <tr><td>java</td><td>53 %</td><td>1.1 GB</td></tr>
+              </table>
+            </div>
+
+            <div class="window window--docker" data-i="2">
+              <div class="window__bar"><i></i><i></i><i></i><span>docker compose up</span></div>
+              <pre class="terminal terminal--light"><span>postgres-1  | database system is ready</span>
+<span>redis-1     | Ready to accept connections</span>
+<span>api-1       | Started in 14.2 s</span>
+<span>web-1       | ▲ Next.js ready on :3000</span>
+<span class="busy">40 images · 169 volumes · 12.5 GB</span></pre>
+            </div>
+
+            <div class="window window--finder" data-i="3">
+              <div class="window__bar"><i></i><i></i><i></i><span>Downloads · 540 items</span></div>
+              <ul class="files">
+                <li><span class="file file--key"></span>client_secret_7357.json</li>
+                <li><span class="file file--key"></span>AuthKey_X4Q9.p8</li>
+                <li><span class="file"></span>invoice_2024_03.pdf</li>
+                <li><span class="file file--key"></span>prod-db.env</li>
+                <li><span class="file"></span>Screenshot 14.02.31.png</li>
+                <li><span class="file file--key"></span>recovery-codes.txt</li>
+              </ul>
+            </div>
+
+            <div class="window window--browser" data-i="4">
+              <div class="window__bar window__bar--tabs"><i></i><i></i><i></i><span class="tabs"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+              <div class="browser">
+                <div class="skeleton"></div><div class="skeleton skeleton--short"></div><div class="skeleton"></div>
+              </div>
+            </div>
+
+            <div class="window window--toast" data-i="5">
+              <strong>Startup disk almost full</strong>
+              <span>Only 9 GB left. Delete files to make space.</span>
+            </div>
+
+            <div class="spinner" data-i="6"></div>
+          </div>
+
+          <div class="window window--terminal" data-i="0" aria-hidden="true">
+            <div class="window__bar"><i></i><i></i><i></i><span class="title-chaos">~/code/shop · ./gradlew test</span><span class="title-calm">~ · carewoche scan</span></div>
+            <pre class="terminal terminal--chaos"><span>&gt; Task :compileKotlin</span>
+<span>&gt; Task :compileTestKotlin</span>
+<span>&gt; Task :test</span>
+<span>  1,153 tests completed, 0 failed</span>
+<span>Starting a Gradle Daemon (subsequent builds will be faster)</span>
+<span class="busy">&lt;=====--------&gt; 41% EXECUTING [4m 12s]</span></pre>
+            <pre class="terminal terminal--calm"><span>$ carewoche scan</span>
+<span><b class="t-red">●</b> 3 critical  <b class="t-amber">●</b> 3 warnings  <b class="t-blue">●</b> 4 notes</span>
+<span>SSD ██████████████████░░  89%  880 of 994 GB</span>
+<span>RAM ████████████████░░░░  81%  52 of 64 GB</span>
+<span>PROCESSES</span>
+<span>  Gradle worker (java) is using 7.1 GB of RAM</span>
+<span>  Working directory ~/code/shop.</span></pre>
+          </div>
+
+          <div class="panel" id="panel" aria-hidden="true">
+            <div class="panel__head">
+              <strong>Carewoche</strong>
+              <span class="counter counter--critical">3</span>
+              <span class="counter counter--warning">3</span>
+              <span class="counter counter--info">4</span>
+            </div>
+            <div class="gauges">
+              <div class="gauge gauge--warning"><span>SSD</span><i data-share=".89"></i><em>880 of 994 GB</em></div>
+              <div class="gauge"><span>RAM</span><i data-share=".81"></i><em>52 of 64 GB</em></div>
+            </div>
+            <ul class="findings">
+              <li data-i="0"><b class="dot dot--critical"></b><span><strong>client_secret_7357.json lies in Downloads</strong><small>Move it to your password manager, then delete it.</small></span><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></li>
+              <li data-i="1"><b class="dot dot--critical"></b><span><strong>NPM_TOKEN in plaintext in ~/.zshrc</strong><small>Line 29. Load it from the keychain instead.</small></span><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM7 10l3 2-3 2M12 15h5"/></svg></li>
+              <li data-i="2"><b class="dot dot--warning"></b><span><strong>Gradle worker (java) uses 7.1 GB RAM</strong><small>~/code/shop · started by Gradle daemon 9.4.0</small></span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m9 9 6 6M15 9l-6 6"/></svg></li>
+              <li data-i="3"><b class="dot dot--warning"></b><span><strong>Gradle cache uses 11.6 GB</strong><small>Downloaded again when needed.</small></span><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></li>
+              <li data-i="4"><b class="dot dot--info"></b><span><strong>Unused Docker images: 12.5 GB</strong><small>Images from a registry can be pulled again.</small></span><svg viewBox="0 0 24 24"><path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></li>
+              <li data-i="5"><b class="dot dot--critical"></b><span><strong>No backup configured</strong><small>Set up Time Machine on an encrypted SSD.</small></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage__caption">
+          <p class="status" role="status" data-status>This is a developer Mac on a normal Thursday.</p>
+          <button class="link-button" type="button" data-replay hidden>Show the chaos again</button>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="button" href="https://github.com/maiktv90/carewoche">Get it on GitHub</a>
+        <a class="button button--ghost" href="#install">How to install</a>
+      </div>
+    </section>
+
+    <section id="what" class="section" aria-labelledby="what-title">
+      <h2 id="what-title">It knows what a developer Mac is full of</h2>
+      <p class="section__lead">Activity Monitor says <code>java</code>. Carewoche says which Gradle worker, in which project, started by which daemon.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Processes</h3>
+          <p>What uses CPU and memory, for how long, and what it actually is. Fourteen days of history show who is always busy.</p>
+          <p class="example"><b class="dot dot--warning"></b>Gradle worker (java) uses 7.1 GB RAM in ~/code/shop</p>
+        </article>
+        <article class="card">
+          <h3>Storage</h3>
+          <p>Build and package caches, Docker leftovers, old JDKs and downloads, with how much each one frees and whether it comes back.</p>
+          <p class="example"><b class="dot dot--warning"></b>Gradle cache uses 11.6 GB</p>
+        </article>
+        <article class="card">
+          <h3>Secrets</h3>
+          <p>Private keys, OAuth client secrets, recovery codes and tokens in shell files. Named by file and line, never by value.</p>
+          <p class="example"><b class="dot dot--critical"></b>NPM_TOKEN in plaintext in ~/.zshrc, line 29</p>
+        </article>
+        <article class="card">
+          <h3>Backup and basics</h3>
+          <p>Whether Time Machine runs, FileVault is on and the firewall is up. The boring things that hurt most when they are missing.</p>
+          <p class="example"><b class="dot dot--critical"></b>No backup configured</p>
+        </article>
+      </div>
+      <p class="note">Every finding comes with an action: move to Trash, run the cleanup command after you confirm, show in Finder or copy the command that needs admin rights.</p>
+    </section>
+
+    <section id="trust" class="section section--trust" aria-labelledby="trust-title">
+      <h2 id="trust-title">It looks where your secrets are. So it has to be trustworthy.</h2>
+      <div class="promises">
+        <div class="promise">
+          <h3>No network. At all.</h3>
+          <p>The engine contains no network code. A test fails the build if anyone adds it.</p>
+        </div>
+        <div class="promise">
+          <h3>Never reads a secret's value</h3>
+          <p>Key files are recognized by name and never opened. A canary test plants marked secrets and fails if one ever shows up in any output.</p>
+        </div>
+        <div class="promise">
+          <h3>Open source, GPL-3.0</h3>
+          <p>Read every line. Every version anyone distributes has to stay open, so a closed fork with tracking is not allowed.</p>
+        </div>
+      </div>
+      <p class="note"><a href="https://github.com/maiktv90/carewoche/blob/main/SECURITY.md">Read the security guarantees and how each one is enforced</a></p>
+    </section>
+
+    <section id="install" class="section" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p class="section__lead">Requires macOS 14 or later, Xcode 16 and Go. Built from source, so macOS does not ask questions about where it came from. Signed releases are on the way.</p>
+      <div class="code">
+        <pre id="install-code"><code>git clone https://github.com/maiktv90/carewoche.git
+cd carewoche
+scripts/build-app.sh
+cp -R dist/Carewoche.app ~/Applications/
+open ~/Applications/Carewoche.app</code></pre>
+        <button class="button button--small" type="button" data-copy="install-code">Copy</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>Why not CleanMyMac or iStat Menus?</summary>
+        <p>Those are good at general cleanup and at charts. Carewoche is built for developer machines: it knows Gradle daemons, Docker volumes, JDKs and tokens in <code>.zshrc</code>, and it explains instead of promising a magic clean button. It is free, open source and never goes online.</p>
+      </details>
+      <details>
+        <summary>What exactly does it read?</summary>
+        <p>Process names, working directories and Java main classes, never command-line arguments. File names, sizes and dates. Shell and tool config files to find the line of a plaintext token, without keeping its value. It never touches <code>~/.ssh</code> or <code>~/.gnupg</code>.</p>
+      </details>
+      <details>
+        <summary>Does it delete anything on its own?</summary>
+        <p>No. Files go to the Trash only when you click, commands run only after you confirm, and anything that needs admin rights is copied for you to run yourself.</p>
+      </details>
+      <details>
+        <summary>Why the name?</summary>
+        <p><em>Care</em> plus <em>Woche</em>, the German word for week: a weekly check-up for your Mac, like a neighbor who keeps an eye on things.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Carewoche · GPL-3.0</span>
+    <a href="https://github.com/maiktv90/carewoche">GitHub</a>
+    <a href="https://github.com/maiktv90/carewoche/blob/main/SECURITY.md">Security</a>
+    <span>This site uses no cookies, no tracking and no external resources.</span>
+  </footer>
+</body>
+</html>

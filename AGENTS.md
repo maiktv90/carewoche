@@ -41,6 +41,8 @@ cp -R dist/Carewoche.app ~/Applications/
 
 The app installs the LaunchAgent on start while "Record history" is on, pointing at its bundled engine. `carewoche agent uninstall` removes it.
 
+Landing page (`site/`, served at carewoche.app by `.github/workflows/pages.yml` on every merge to `main`): static HTML, CSS and one script, no frameworks, no external resources, no tracking. The Content-Security-Policy allows only same-origin files, so no inline styles or scripts. Preview with `python3 -m http.server -d site`.
+
 The check for repositories outside a workspace is off unless `workspace` is set in `~/Library/Application Support/Carewoche/config.json` or `CAREWOCHE_WORKSPACE`. The config decoder rejects unknown fields.
 
 Strings:
