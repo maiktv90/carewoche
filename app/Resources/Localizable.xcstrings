@@ -17,6 +17,22 @@
         }
       }
     },
+    "%@ of %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ von %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ of %2$@"
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -163,6 +179,26 @@
         }
       }
     },
+    "Memory pressure is high. Swap: %@. Quit apps you do not need.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherdruck hoch. Swap: %@. Nicht benötigte Apps beenden."
+          }
+        }
+      }
+    },
+    "Memory pressure is normal. Swap: %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherdruck normal. Swap: %@."
+          }
+        }
+      }
+    },
     "Move to Trash": {
       "localizations": {
         "de": {
@@ -303,6 +339,9 @@
         }
       }
     },
+    "RAM": {
+      "shouldTranslate": false
+    },
     "RAM now": {
       "localizations": {
         "de": {
@@ -333,6 +372,9 @@
         }
       }
     },
+    "SSD": {
+      "shouldTranslate": false
+    },
     "Security": {
       "localizations": {
         "de": {
@@ -349,6 +391,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Im Finder zeigen"
+          }
+        }
+      }
+    },
+    "Startup disk almost full: only %@ free. See Storage and Cleanup.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startvolume fast voll: nur noch %@ frei. Siehe Speicher und Aufräumen."
+          }
+        }
+      }
+    },
+    "Startup disk: %@ free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startvolume: %@ frei."
           }
         }
       }

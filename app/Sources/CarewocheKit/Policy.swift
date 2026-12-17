@@ -19,6 +19,10 @@ public enum Format {
         count.formatted(.byteCount(style: .file).locale(locale))
     }
 
+    public static func memory(_ count: Int64, locale: Locale = .autoupdatingCurrent) -> String {
+        count.formatted(.byteCount(style: .memory).locale(locale))
+    }
+
     public static func duration(_ interval: TimeInterval, locale: Locale = .autoupdatingCurrent) -> String {
         let rounded = Duration.seconds(max(60, interval))
         return rounded.formatted(.units(allowed: [.days, .hours, .minutes], width: .abbreviated, maximumUnitCount: 2).locale(locale))

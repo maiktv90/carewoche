@@ -1,5 +1,20 @@
 {
   "generatedAt": "2026-12-17T12:00:00Z",
+  "capacity": [
+    {
+      "kind": "disk",
+      "usedBytes": 471040000000,
+      "totalBytes": 512000000000,
+      "severity": "critical"
+    },
+    {
+      "kind": "memory",
+      "usedBytes": 15548416000,
+      "totalBytes": 17179869184,
+      "swapUsedBytes": 1073741824,
+      "severity": "warning"
+    }
+  ],
   "findings": [
     {
       "id": "security/file/~/Desktop/recovery-codes.txt",
@@ -230,6 +245,21 @@
           "command": "kill 42"
         }
       ]
+    },
+    {
+      "id": "processes/memory-pressure",
+      "area": "processes",
+      "severity": "warning",
+      "title": "Memory pressure is high",
+      "detail": "14.5 GB of 16.0 GB in use, 1.0 GB swapped to disk. Quit apps you do not need; the Now tab shows the largest."
+    },
+    {
+      "id": "storage/disk-full",
+      "area": "storage",
+      "severity": "critical",
+      "title": "Startup disk is 92% full: 41.0 GB free of 512.0 GB",
+      "detail": "macOS slows down and updates fail when the disk runs full. The Storage and Cleanup tabs show what can go.",
+      "sizeBytes": 471040000000
     },
     {
       "id": "storage/docker-volumes",

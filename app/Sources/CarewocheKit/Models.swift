@@ -97,18 +97,49 @@ public struct RunningProcess: Decodable, Identifiable, Hashable, Sendable {
     }
 }
 
+public struct CapacityGauge: Decodable, Identifiable, Hashable, Sendable {
+    public enum Kind: String, Decodable, Sendable {
+        case disk, memory
+    }
+
+    public let kind: Kind
+    public let usedBytes: Int64
+    public let totalBytes: Int64
+    public let swapUsedBytes: Int64
+    public let severity: Severity
+
+    public var id: Kind { kind }
+
+    public var usedShare: Double {
+        totalBytes > 0 ? min(1, Double(usedBytes) / Double(totalBytes)) : 0
+    }
+
+    enum CodingKeys: String, CodingKey { case kind, usedBytes, totalBytes, swapUsedBytes, severity }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        kind = try container.decode(Kind.self, forKey: .kind)
+        usedBytes = try container.decode(Int64.self, forKey: .usedBytes)
+        totalBytes = try container.decode(Int64.self, forKey: .totalBytes)
+        swapUsedBytes = try container.decodeIfPresent(Int64.self, forKey: .swapUsedBytes) ?? 0
+        severity = try container.decode(Severity.self, forKey: .severity)
+    }
+}
+
 public struct Report: Decodable, Sendable {
     public let generatedAt: Date
+    public let capacity: [CapacityGauge]
     public let findings: [Finding]
     public let topCpu: [RunningProcess]
     public let topMemory: [RunningProcess]
     public let errors: [String]
 
-    enum CodingKeys: String, CodingKey { case generatedAt, findings, topCpu, topMemory, errors }
+    enum CodingKeys: String, CodingKey { case generatedAt, capacity, findings, topCpu, topMemory, errors }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         generatedAt = try container.decode(Date.self, forKey: .generatedAt)
+        capacity = try container.decodeIfPresent([CapacityGauge].self, forKey: .capacity) ?? []
         findings = try container.decodeIfPresent([Finding].self, forKey: .findings) ?? []
         topCpu = try container.decodeIfPresent([RunningProcess].self, forKey: .topCpu) ?? []
         topMemory = try container.decodeIfPresent([RunningProcess].self, forKey: .topMemory) ?? []

@@ -8,6 +8,9 @@ struct ContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Header(model: model)
+            if let capacity = model.report?.capacity, !capacity.isEmpty {
+                CapacityPanel(gauges: capacity)
+            }
             Picker("Area", selection: $model.tab) {
                 ForEach(Tab.allCases) { tab in
                     let badge = model.badge(for: tab)
@@ -70,6 +73,43 @@ struct Header: View {
             .disabled(model.isScanning)
             .help("Check again")
         }
+    }
+}
+
+struct CapacityPanel: View {
+    let gauges: [CapacityGauge]
+
+    var body: some View {
+        VStack(spacing: 6) {
+            ForEach(gauges) { gauge in
+                CapacityRow(gauge: gauge)
+            }
+        }
+        .padding(10)
+        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 8))
+    }
+}
+
+struct CapacityRow: View {
+    let gauge: CapacityGauge
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Label(gauge.title, systemImage: gauge.symbol)
+                .font(.caption.weight(.semibold))
+                .frame(width: 58, alignment: .leading)
+            Gauge(value: gauge.usedShare) {
+                EmptyView()
+            }
+            .gaugeStyle(.linearCapacity)
+            .tint(gauge.severity.gaugeColor)
+            Text(gauge.usage)
+                .font(.caption).monospacedDigit()
+                .frame(width: 170, alignment: .trailing)
+        }
+        .help(gauge.explanation)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Format.percent(gauge.usedShare * 100))
     }
 }
 
@@ -280,7 +320,49 @@ struct Footer: View {
     }
 }
 
+extension CapacityGauge {
+    var title: String {
+        switch kind {
+        case .disk: String(localized: "SSD")
+        case .memory: String(localized: "RAM")
+        }
+    }
+
+    var symbol: String {
+        switch kind {
+        case .disk: "internaldrive"
+        case .memory: "memorychip"
+        }
+    }
+
+    var usage: String {
+        switch kind {
+        case .disk:
+            String(localized: "\(Format.bytes(usedBytes)) of \(Format.bytes(totalBytes))")
+        case .memory:
+            String(localized: "\(Format.memory(usedBytes)) of \(Format.memory(totalBytes))")
+        }
+    }
+
+    var explanation: String {
+        switch (kind, severity) {
+        case (.disk, .info): String(localized: "Startup disk: \(Format.bytes(totalBytes - usedBytes)) free.")
+        case (.disk, _): String(localized: "Startup disk almost full: only \(Format.bytes(totalBytes - usedBytes)) free. See Storage and Cleanup.")
+        case (.memory, .info): String(localized: "Memory pressure is normal. Swap: \(Format.memory(swapUsedBytes)).")
+        case (.memory, _): String(localized: "Memory pressure is high. Swap: \(Format.memory(swapUsedBytes)). Quit apps you do not need.")
+        }
+    }
+}
+
 extension Severity {
+    var gaugeColor: Color {
+        switch self {
+        case .critical: .red
+        case .warning: .orange
+        case .info: .green
+        }
+    }
+
     var color: Color {
         switch self {
         case .critical: .red

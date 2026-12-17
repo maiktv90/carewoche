@@ -21,13 +21,16 @@ const canary = "CANARY-7f3a9c21e5"
 func secretHome(t *testing.T) system.Env {
 	t.Helper()
 	runner := systemtest.Runner{
-		"ps -axo pid=,user=,%cpu=,rss=,etime=,comm=":                       {Out: "  42 tester  95.0  3000000 02:00:00 /usr/bin/java\n"},
-		"docker system df --format {{json .}}":                             {Out: `{"Type":"Local Volumes","Reclaimable":"9GB (40%)"}` + "\n"},
-		"fdesetup status":                                                  {Out: "FileVault is Off.\n"},
-		"/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate": {Out: "Firewall is disabled.\n"},
-		"tmutil destinationinfo":                                           {Out: "tmutil: No destinations configured.\n", Err: errors.New("exit status 1")},
+		"ps -axo pid=,user=,%cpu=,rss=,etime=,comm=":                            {Out: "  42 tester  95.0  3000000 02:00:00 /usr/bin/java\n"},
+		"docker system df --format {{json .}}":                                  {Out: `{"Type":"Local Volumes","Reclaimable":"9GB (40%)"}` + "\n"},
+		"fdesetup status":                                                       {Out: "FileVault is Off.\n"},
+		"/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate":      {Out: "Firewall is disabled.\n"},
+		"tmutil destinationinfo":                                                {Out: "tmutil: No destinations configured.\n", Err: errors.New("exit status 1")},
+		"sysctl -n hw.memsize kern.memorystatus_vm_pressure_level vm.swapusage": {Out: "17179869184\n2\ntotal = 2048.00M  used = 1024.00M  free = 1024.00M  (encrypted)\n"},
+		"vm_stat": {Out: "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages wired down: 100000.\nPages purgeable: 1000.\nAnonymous pages: 700000.\nPages occupied by compressor: 150000.\n"},
 	}
 	env := systemtest.Env(t, runner)
+	runner["df -kP "+env.Root] = systemtest.Result{Out: "Filesystem 1024-blocks Used Available Capacity Mounted on\n/dev/disk3s5 500000000 400000000 40000000 92% /\n"}
 	files := map[string]string{
 		".zshrc":                          "export NPM_TOKEN=" + canary + "\nexport GITHUB_PAT=\"" + canary + "\"\n",
 		".npmrc":                          "//registry.npmjs.org/:_authToken=" + canary + "\n",
