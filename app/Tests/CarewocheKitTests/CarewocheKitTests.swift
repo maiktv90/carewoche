@@ -141,3 +141,14 @@ private func placeholders(in format: String) -> [String] {
         .map { index, match in "\(match.output.1.map(String.init) ?? String(index + 1)):\(match.output.2)" }
         .sorted()
 }
+
+@Test func capacityGaugesDecodeFromTheEngineFixture() throws {
+    let url = try #require(Bundle.module.url(forResource: "report", withExtension: "json", subdirectory: "Fixtures"))
+    let report = try EngineJSON.decoder().decode(Report.self, from: Data(contentsOf: url))
+    let disk = try #require(report.capacity.first { $0.kind == .disk })
+    let memory = try #require(report.capacity.first { $0.kind == .memory })
+    #expect(disk.severity == .critical)
+    #expect(abs(disk.usedShare - 0.92) < 0.001)
+    #expect(memory.swapUsedBytes == 1 << 30)
+    #expect(Format.memory(64 << 30, locale: Locale(identifier: "en_US")) == "64 GB")
+}
