@@ -16,7 +16,7 @@ The JSON between them is a contract. `internal/scan/contract_test.go` keeps `app
 3. **Commands run only through `system.Runner`**, so every check is testable with `systemtest.Runner`. Never `os/exec` outside `internal/system`.
 4. **Actions are reversible or confirmed.** `trash` moves to the Trash, `run` is a command the app may execute after confirmation, `copy` is shown for the user to run, always when admin rights are needed. The app never trashes outside the home directory or the protected top-level folders (`TrashPolicy`).
 5. **Never read `~/.ssh` or `~/.gnupg`.**
-6. **Process data uses `comm`, never the command line.** Arguments can contain tokens.
+6. **Process data never includes the command line.** Arguments can contain tokens. Allowed: `comm`, the parent PID, the working directory (`lsof -d cwd`, shown only inside the home folder) and the JVM main class or jar (`jps -l`, never `-m` or `-v`).
 7. **User-facing text follows the macOS language, English and German.** Code and commits are English.
    - Engine: every message is an `i18n.Text{En, De}`, picked with `env.Lang.T`. The language comes from `AppleLanguages`, overridable with `CAREWOCHE_LANG`; the app always passes its own UI language so both agree. `internal/scan/translations_test.go` fails on a missing language or mismatched placeholders.
    - App: English source strings in code, German in `app/Resources/Localizable.xcstrings`. After adding or changing a string run `scripts/sync-strings.sh` and translate the new entries; a Swift test fails on any untranslated entry and CI fails if the catalog is out of sync.

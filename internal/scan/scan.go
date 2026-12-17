@@ -21,6 +21,7 @@ const (
 
 type Report struct {
 	GeneratedAt time.Time         `json:"generatedAt"`
+	Capacity    []checks.Gauge    `json:"capacity"`
 	Findings    []finding.Finding `json:"findings"`
 	TopCPU      []checks.Process  `json:"topCpu"`
 	TopMemory   []checks.Process  `json:"topMemory"`
@@ -40,7 +41,10 @@ var allChecks = []check{
 	{i18n.Text{En: "Cleanup", De: "Aufräumen"}, checks.Cleanup},
 }
 
-var processesCheck = i18n.Text{En: "Processes", De: "Prozesse"}
+var (
+	processesCheck = i18n.Text{En: "Processes", De: "Prozesse"}
+	capacityCheck  = i18n.Text{En: "Capacity", De: "Kapazität"}
+)
 
 func Run(ctx context.Context, env system.Env) Report {
 	report := Report{GeneratedAt: env.Now()}
@@ -60,10 +64,20 @@ func Run(ctx context.Context, env system.Env) Report {
 		ctx, cancel := context.WithTimeout(ctx, checkTimeout)
 		defer cancel()
 		procs, err := checks.ListProcesses(ctx, env)
+		checks.Describe(ctx, env, procs, checks.NotablePIDs(procs, topCount, env))
 		collect(processesCheck, checks.ProcessFindings(procs, env), err)
 		mu.Lock()
 		report.TopCPU = checks.TopBy(procs, topCount, checks.ByCPU)
 		report.TopMemory = checks.TopBy(procs, topCount, checks.ByMemory)
+		mu.Unlock()
+	})
+	wg.Go(func() {
+		ctx, cancel := context.WithTimeout(ctx, checkTimeout)
+		defer cancel()
+		gauges, found, err := checks.Capacity(ctx, env)
+		collect(capacityCheck, found, err)
+		mu.Lock()
+		report.Capacity = gauges
 		mu.Unlock()
 	})
 	for _, c := range allChecks {
