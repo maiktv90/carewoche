@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-17T12:00:00Z",
+  "findings": [
+    {
+      "id": "security/file/~/Desktop/recovery-codes.txt",
+      "area": "security",
+      "severity": "critical",
+      "title": "Recovery codes: recovery-codes.txt",
+      "detail": "Lies openly in ~/Desktop. Move it into your password manager, then delete it. The file is readable by every user.",
+      "path": "~/Desktop/recovery-codes.txt",
+      "actions": [
+        {
+          "kind": "reveal",
+          "label": "Show in Finder",
+          "target": "/Users/test/Desktop/recovery-codes.txt"
+        },
+        {
+          "kind": "trash",
+          "label": "Move to Trash",
+          "target": "/Users/test/Desktop/recovery-codes.txt"
+        }
+      ]
+    },
+    {
+      "id": "security/file/~/Documents/ELSTER/zertifikat.pfx",
+      "area": "security",
+      "severity": "critical",
+      "title": "Certificate with private key: zertifikat.pfx",
+      "detail": "Lies openly in ~/Documents/ELSTER. Move it into your password manager, then delete it. The file is readable by every user.",
+      "path": "~/Documents/ELSTER/zertifikat.pfx",
+      "actions": [
+        {
+          "kind": "reveal",
+          "label": "Show in Finder",
+          "target": "/Users/test/Documents/ELSTER/zertifikat.pfx"
+        },
+        {
+          "kind": "trash",
+          "label": "Move to Trash",
+          "target": "/Users/test/Documents/ELSTER/zertifikat.pfx"
+        }
+      ]
+    },
+    {
+      "id": "security/file/~/Downloads/client_secret_1.json",
+      "area": "security",
+      "severity": "critical",
+      "title": "OAuth client secret: client_secret_1.json",
+      "detail": "Lies openly in ~/Downloads. Move it into your password manager, then delete it. The file is readable by every user.",
+      "path": "~/Downloads/client_secret_1.json",
+      "actions": [
+        {
+          "kind": "reveal",
+          "label": "Show in Finder",
+          "target": "/Users/test/Downloads/client_secret_1.json"
+        },
+        {
+          "kind": "trash",
+          "label": "Move to Trash",
+          "target": "/Users/test/Downloads/client_secret_1.json"
+        }
+      ]
+    },
+    {
+      "id": "security/file/~/Downloads/project/.env",
+      "area": "security",
+      "severity": "critical",
+      "title": ".env file: .env",
+      "detail": "Lies openly in ~/Downloads/project. Move it into your password manager, then delete it. The file is readable by every user.",
+      "path": "~/Downloads/project/.env",
+      "actions": [
+        {
+          "kind": "reveal",
+          "label": "Show in Finder",
+          "target": "/Users/test/Downloads/project/.env"
+        },
+        {
+          "kind": "trash",
+          "label": "Move to Trash",
+          "target": "/Users/test/Downloads/project/.env"
+        }
+      ]
+    },
+    {
+      "id": "security/file/~/Downloads/server.key",
+      "area": "security",
+      "severity": "critical",
+      "title": "Private key: server.key",
+      "detail": "Lies openly in ~/Downloads. Move it into your password manager, then delete it. The file is readable by every user.",
+      "path": "~/Downloads/server.key",
+      "actions": [
+        {
+          "kind": "reveal",
+          "label": "Show in Finder",
+          "target": "/Users/test/Downloads/server.key"
+        },
+        {
+          "kind": "trash",
+          "label": "Move to Trash",
+          "target": "/Users/test/Downloads/server.key"
+        }
+      ]
+    },
+    {
+      "id": "security/filevault",
+      "area": "security",
+      "severity": "critical",
+      "title": "FileVault is off",
+      "detail": "If the Mac is lost or stolen, the whole disk is readable. Turn it on in System Settings \u003e Privacy \u0026 Security."
+    },
+    {
+      "id": "security/netrc",
+      "area": "security",
+      "severity": "critical",
+      "title": "~/.netrc exists",
+      "detail": "Usually holds passwords in plaintext. Move the logins to the keychain and delete the file.",
+      "path": "~/.netrc",
+      "actions": [
+        {
+          "kind": "reveal",
+          "label": "Show in Finder",
+          "target": "/Users/test/.netrc"
+        }
+      ]
+    },
+    {
+      "id": "security/npmrc/1",
+      "area": "security",
+      "severity": "critical",
+      "title": "npm credentials in plaintext in ~/.npmrc",
+      "detail": "Line 1. Rotate the token and use ${NPM_TOKEN} from the keychain.",
+      "path": "~/.npmrc",
+      "actions": [
+        {
+          "kind": "reveal",
+          "label": "Show in Finder",
+          "target": "/Users/test/.npmrc"
+        }
+      ]
+    },
+    {
+      "id": "security/shell-secret/~/.zshrc/GITHUB_PAT",
+      "area": "security",
+      "severity": "critical",
+      "title": "GITHUB_PAT in plaintext in ~/.zshrc",
+      "detail": "Line 2. Plaintext in shell files ends up in backups, dotfile repositories and every program that reads the file. Load it instead with: export GITHUB_PAT=\"$(security find-generic-password -a \"$USER\" -s GITHUB_PAT -w)\" The file is readable by every user.",
+      "path": "~/.zshrc",
+      "actions": [
+        {
+          "kind": "copy",
+          "label": "Store a new token in the keychain",
+          "command": "security add-generic-password -a \"$USER\" -s GITHUB_PAT -w"
+        }
+      ]
+    },
+    {
+      "id": "security/shell-secret/~/.zshrc/NPM_TOKEN",
+      "area": "security",
+      "severity": "critical",
+      "title": "NPM_TOKEN in plaintext in ~/.zshrc",
+      "detail": "Line 1. Plaintext in shell files ends up in backups, dotfile repositories and every program that reads the file. Load it instead with: export NPM_TOKEN=\"$(security find-generic-password -a \"$USER\" -s NPM_TOKEN -w)\" The file is readable by every user.",
+      "path": "~/.zshrc",
+      "actions": [
+        {
+          "kind": "copy",
+          "label": "Store a new token in the keychain",
+          "command": "security add-generic-password -a \"$USER\" -s NPM_TOKEN -w"
+        }
+      ]
+    },
+    {
+      "id": "security/docker-login/registry.example",
+      "area": "security",
+      "severity": "warning",
+      "title": "Docker login for registry.example stored in plaintext",
+      "detail": "Stored base64-encoded in ~/.docker/config.json. Log in again with \"credsStore\": \"osxkeychain\".",
+      "path": "~/.docker/config.json",
+      "actions": [
+        {
+          "kind": "copy",
+          "label": "Log in again",
+          "command": "docker logout 'registry.example' \u0026\u0026 docker login 'registry.example'"
+        }
+      ]
+    },
+    {
+      "id": "security/firewall",
+      "area": "security",
+      "severity": "warning",
+      "title": "Firewall is off",
+      "detail": "Services such as development servers are reachable from the whole network. Turn it on in System Settings \u003e Network \u003e Firewall."
+    },
+    {
+      "id": "backup/none",
+      "area": "backup",
+      "severity": "critical",
+      "title": "No backup configured",
+      "detail": "If the SSD fails or the Mac is stolen, every unpushed project, key and document is gone. Set up Time Machine on an encrypted external SSD, plus an off-site copy."
+    },
+    {
+      "id": "processes/cpu/42",
+      "area": "processes",
+      "severity": "warning",
+      "title": "java is using 95% CPU",
+      "detail": "Running for 2h 0m, user tester, PID 42.",
+      "sizeBytes": 3072000000,
+      "since": "2026-12-17T10:00:00Z",
+      "actions": [
+        {
+          "kind": "quit",
+          "label": "Quit",
+          "target": "42",
+          "command": "kill 42"
+        }
+      ]
+    },
+    {
+      "id": "processes/memory/42",
+      "area": "processes",
+      "severity": "warning",
+      "title": "java is using 3.1 GB of RAM",
+      "detail": "Running for 2h 0m, user tester, PID 42.",
+      "sizeBytes": 3072000000,
+      "since": "2026-12-17T10:00:00Z",
+      "actions": [
+        {
+          "kind": "quit",
+          "label": "Quit",
+          "target": "42",
+          "command": "kill 42"
+        }
+      ]
+    },
+    {
+      "id": "storage/docker-volumes",
+      "area": "storage",
+      "severity": "warning",
+      "title": "Unused Docker volumes: 9.0 GB reclaimable",
+      "detail": "No container uses them anymore. If they keep coming back, tests or Compose stacks leave their data behind.",
+      "sizeBytes": 9000000000,
+      "actions": [
+        {
+          "kind": "run",
+          "label": "Free up",
+          "command": "docker volume prune -f"
+        }
+      ]
+    }
+  ],
+  "topCpu": [
+    {
+      "pid": 42,
+      "user": "tester",
+      "command": "java",
+      "cpuPercent": 95,
+      "rssBytes": 3072000000,
+      "started": "2026-12-17T10:00:00Z"
+    }
+  ],
+  "topMemory": [
+    {
+      "pid": 42,
+      "user": "tester",
+      "command": "java",
+      "cpuPercent": 95,
+      "rssBytes": 3072000000,
+      "started": "2026-12-17T10:00:00Z"
+    }
+  ]
+}
