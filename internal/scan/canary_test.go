@@ -21,7 +21,7 @@ const canary = "CANARY-7f3a9c21e5"
 func secretHome(t *testing.T) system.Env {
 	t.Helper()
 	runner := systemtest.Runner{
-		"ps -axo pid=,user=,%cpu=,rss=,etime=,comm=":                            {Out: "  42 tester  95.0  3000000 02:00:00 /usr/bin/java\n"},
+		"ps -axo pid=,ppid=,user=,%cpu=,rss=,etime=,comm=":                      {Out: "  42 1 tester  95.0  3000000 02:00:00 /usr/bin/java\n"},
 		"docker system df --format {{json .}}":                                  {Out: `{"Type":"Local Volumes","Reclaimable":"9GB (40%)"}` + "\n"},
 		"fdesetup status":                                                       {Out: "FileVault is Off.\n"},
 		"/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate":      {Out: "Firewall is disabled.\n"},

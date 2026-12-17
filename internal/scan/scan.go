@@ -64,6 +64,7 @@ func Run(ctx context.Context, env system.Env) Report {
 		ctx, cancel := context.WithTimeout(ctx, checkTimeout)
 		defer cancel()
 		procs, err := checks.ListProcesses(ctx, env)
+		checks.Describe(ctx, env, procs, checks.NotablePIDs(procs, topCount, env))
 		collect(processesCheck, checks.ProcessFindings(procs, env), err)
 		mu.Lock()
 		report.TopCPU = checks.TopBy(procs, topCount, checks.ByCPU)

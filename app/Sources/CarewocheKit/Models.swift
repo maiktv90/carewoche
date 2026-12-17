@@ -85,6 +85,9 @@ public struct RunningProcess: Decodable, Identifiable, Hashable, Sendable {
     public let user: String
     public let command: String
     public let app: String?
+    public let role: String?
+    public let workingDir: String?
+    public let parent: String?
     public let cpuPercent: Double
     public let rssBytes: Int64
     public let started: Date
@@ -92,8 +95,13 @@ public struct RunningProcess: Decodable, Identifiable, Hashable, Sendable {
     public var id: Int { pid }
 
     public var label: String {
-        guard let app, !app.isEmpty, app != command else { return command }
-        return "\(app) (\(command))"
+        if let app, !app.isEmpty, app != command { return "\(app) (\(command))" }
+        if let role, !role.isEmpty { return "\(role) (\(command))" }
+        return command
+    }
+
+    public var displayWorkingDir: String? {
+        workingDir.map { ($0 as NSString).abbreviatingWithTildeInPath }
     }
 }
 

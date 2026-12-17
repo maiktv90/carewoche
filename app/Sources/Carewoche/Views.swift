@@ -255,12 +255,28 @@ struct ProcessTable: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.subheadline.weight(.semibold))
             ForEach(processes) { process in
-                HStack {
+                HStack(alignment: .firstTextBaseline) {
                     Text(metric(process)).monospacedDigit().frame(width: 72, alignment: .trailing)
-                    Text(process.label).lineLimit(1).truncationMode(.middle)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(process.label).lineLimit(1).truncationMode(.middle)
+                        if let origin = process.origin {
+                            Text(origin).foregroundStyle(.secondary).lineLimit(1).truncationMode(.head)
+                        }
+                    }
+                    .help(process.details)
                     Spacer()
                     Text("for \(Format.duration(Date.now.timeIntervalSince(process.started)))")
                         .foregroundStyle(.secondary)
+                    if let workingDir = process.workingDir {
+                        Button {
+                            NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: workingDir)])
+                        } label: {
+                            Image(systemName: "folder")
+                        }
+                        .buttonStyle(.borderless)
+                        .help(String(localized: "Show working directory in Finder"))
+                        .accessibilityLabel(String(localized: "Show working directory in Finder"))
+                    }
                     Button {
                         model.request(process.quitAction, of: nil)
                     } label: {
@@ -412,6 +428,26 @@ extension Action {
 }
 
 extension RunningProcess {
+    var origin: String? {
+        switch (displayWorkingDir, parent) {
+        case let (directory?, parent?): String(localized: "\(directory) · started by \(parent)")
+        case let (directory?, nil): directory
+        case let (nil, parent?): String(localized: "started by \(parent)")
+        case (nil, nil): nil
+        }
+    }
+
+    var details: String {
+        [
+            label,
+            String(localized: "PID \(pid), user \(user)"),
+            displayWorkingDir.map { String(localized: "Working directory: \($0)") },
+            parent.map { String(localized: "Started by: \($0)") },
+        ]
+        .compactMap { $0 }
+        .joined(separator: "\n")
+    }
+
     var quitAction: Action {
         Action(kind: .quit, label: String(localized: "Quit"), target: String(pid), command: "kill \(pid)", needsAdmin: user != NSUserName())
     }

@@ -10,7 +10,7 @@ Carewoche looks at the places where secrets live. That only works if it can be t
 | Key and certificate files are classified by name and never opened | Code review; `Finding` has no field a value could go into |
 | No network access | `internal/scan/imports_test.go` fails on any import of `net`, `net/*` or `crypto/tls` |
 | `~/.ssh` and `~/.gnupg` are never read | Code review |
-| Process data uses the executable name, never arguments | `ps -o comm`, code review |
+| Process data never includes command-line arguments: only the executable name, working directory and JVM main class | `ps -o comm`, `lsof -d cwd`, `jps -l`; code review |
 | Commands run only through one audited runner | `internal/scan/imports_test.go` allows `os/exec` only in `internal/system` |
 | History files are readable by the owner only | Files `0600`, directory `0700` |
 

@@ -33,6 +33,22 @@
         }
       }
     },
+    "%@ · started by %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · gestartet von %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · started by %2$@"
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -289,6 +305,22 @@
         }
       }
     },
+    "PID %lld, user %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PID %1$lld, Benutzer %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "PID %1$lld, user %2$@"
+          }
+        }
+      }
+    },
     "Process quit.": {
       "localizations": {
         "de": {
@@ -395,6 +427,26 @@
         }
       }
     },
+    "Show working directory in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arbeitsordner im Finder zeigen"
+          }
+        }
+      }
+    },
+    "Started by: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestartet von: %@"
+          }
+        }
+      }
+    },
     "Startup disk almost full: only %@ free. See Storage and Cleanup.": {
       "localizations": {
         "de": {
@@ -431,6 +483,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dieser Ort ist geschützt und wird nicht verschoben: %@"
+          }
+        }
+      }
+    },
+    "Working directory: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arbeitsordner: %@"
           }
         }
       }
@@ -487,6 +549,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hinweise"
+          }
+        }
+      }
+    },
+    "started by %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gestartet von %@"
           }
         }
       }
