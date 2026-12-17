@@ -9,11 +9,20 @@ import (
 )
 
 func Bytes(n int64, lang i18n.Lang) string {
+	return scaled(n, 1000, lang)
+}
+
+// Memory is sold and shown by macOS in binary units: 64 GB of RAM are 64 GiB.
+func MemoryBytes(n int64, lang i18n.Lang) string {
+	return scaled(n, 1024, lang)
+}
+
+func scaled(n int64, base float64, lang i18n.Lang) string {
 	units := []string{"B", "KB", "MB", "GB", "TB"}
 	value := float64(n)
 	unit := 0
-	for value >= 1000 && unit < len(units)-1 {
-		value /= 1000
+	for value >= base && unit < len(units)-1 {
+		value /= base
 		unit++
 	}
 	if unit == 0 {

@@ -29,8 +29,8 @@ func TestParseElapsed(t *testing.T) {
 }
 
 func TestParsePS(t *testing.T) {
-	out := []byte(`  101 tester      87,5  2400000 01:00:00 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Helper (Renderer)
-  202 root       0.1     1024 3-00:00:00 /usr/libexec/logd
+	out := []byte(`  101 1 tester      87,5  2400000 01:00:00 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Helper (Renderer)
+  202 1 root       0.1     1024 3-00:00:00 /usr/libexec/logd
   garbage line
 `)
 	procs := parsePS(out, systemtest.Now)

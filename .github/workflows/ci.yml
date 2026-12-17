@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -31,6 +31,9 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      - name: Engine tests on macOS
+        working-directory: .
+        run: go test ./...
       - run: swift build
       - run: swift test
       - name: String catalog is in sync with the code

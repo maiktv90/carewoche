@@ -57,7 +57,7 @@ The language follows macOS (English and German). `CAREWOCHE_LANG=en|de` override
 
 - Findings name the file, line and variable of a secret, never its value. Key and certificate files are recognized by name and never opened.
 - `~/.ssh` and `~/.gnupg` are never read.
-- Process data uses the executable name only, never command-line arguments, which can contain tokens.
+- Process data uses the executable name, the working directory and, for Java, the main class (so "java" shows up as "Gradle worker in ~/code/shop"), never command-line arguments, which can contain tokens.
 - History is stored in `~/Library/Application Support/Carewoche` with owner-only permissions and kept for 14 days.
 
 Tests enforce these rules: a canary test plants marked secrets and fails if the marker shows up in any output, and an import test fails if the engine gains network access. See [SECURITY.md](SECURITY.md).

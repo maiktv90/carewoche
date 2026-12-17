@@ -28,11 +28,18 @@ var (
 	columnRAM      = i18n.Text{En: "RAM max", De: "RAM max"}
 	columnActive   = i18n.Text{En: "active", De: "aktiv"}
 	percentFormat  = i18n.Text{En: "%5.1f%%", De: "%5.1f %%"}
+	gaugeDisk      = i18n.Text{En: "SSD", De: "SSD"}
+	gaugeMemory    = i18n.Text{En: "RAM", De: "RAM"}
+	gaugeUsage     = i18n.Text{En: "%s of %s used", De: "%s von %s belegt"}
+	gaugeSwap      = i18n.Text{En: ", swap %s", De: ", Swap %s"}
 )
+
+const gaugeWidth = 20
 
 func Report(w io.Writer, report scan.Report, lang i18n.Lang) {
 	fmt.Fprintf(w, "Carewoche · %s\n", report.GeneratedAt.Format(lang.T(dateLayout)))
 	fmt.Fprintln(w, summaryLine(report.Findings, lang))
+	writeGauges(w, report.Capacity, lang)
 
 	for _, area := range finding.AreaOrder {
 		var inArea []finding.Finding
@@ -63,6 +70,36 @@ func Report(w io.Writer, report scan.Report, lang i18n.Lang) {
 			fmt.Fprintf(w, "  %s\n", e)
 		}
 	}
+}
+
+func writeGauges(w io.Writer, gauges []checks.Gauge, lang i18n.Lang) {
+	if len(gauges) > 0 {
+		fmt.Fprintln(w)
+	}
+	for _, g := range gauges {
+		label := lang.T(gaugeDisk)
+		if g.Kind == checks.MemoryGauge {
+			label = lang.T(gaugeMemory)
+		}
+		filled := min(gaugeWidth, int(g.UsedShare()*gaugeWidth+0.5))
+		format := human.Bytes
+		if g.Kind == checks.MemoryGauge {
+			format = human.MemoryBytes
+		}
+		usage := lang.T(gaugeUsage, format(g.UsedBytes, lang), format(g.TotalBytes, lang))
+		if g.SwapUsedBytes > 0 {
+			usage += lang.T(gaugeSwap, format(g.SwapUsedBytes, lang))
+		}
+		fmt.Fprintf(w, "%s %-3s %s%s %3.0f%%  %s\n", gaugeMarker(g.Severity), label,
+			strings.Repeat("█", filled), strings.Repeat("░", gaugeWidth-filled), g.UsedShare()*100, usage)
+	}
+}
+
+func gaugeMarker(s finding.Severity) string {
+	if s == finding.Info {
+		return "🟢"
+	}
+	return marker(s)
 }
 
 func summaryLine(findings []finding.Finding, lang i18n.Lang) string {
