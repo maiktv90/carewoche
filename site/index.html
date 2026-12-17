@@ -26,10 +26,10 @@
       <span>Carewoche</span>
     </a>
     <nav aria-label="Main">
-      <a href="#what">What it checks</a>
-      <a href="#trust">Privacy</a>
-      <a href="#install">Install</a>
-      <a class="button button--small" href="https://github.com/maiktv90/carewoche">GitHub</a>
+      <a class="nav-icon" href="#what" aria-label="What it checks" title="What it checks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+      <a class="nav-icon" href="#trust" aria-label="Privacy" title="Privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></a>
+      <a class="nav-icon" href="#install" aria-label="Install" title="Install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg></a>
+      <a class="nav-icon nav-icon--github" href="https://github.com/maiktv90/carewoche" aria-label="Carewoche on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
     </nav>
   </header>
 
@@ -37,7 +37,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow">Free and open source · for developer Macs</p>
       <h1 id="hero-title">Your Mac is busy.<br><span>Carewoche knows why.</span></h1>
-      <p class="lead">A menu bar app that tells you which build eats your RAM, which cache fills your disk and which secret lies in your Downloads. Then it helps you fix it. Everything stays on your Mac.</p>
 
       <div class="stage">
         <div class="scene" data-state="chaos">
@@ -147,10 +146,12 @@
         </div>
 
         <div class="stage__caption">
-          <p class="status" role="status" data-status>This is a developer Mac on a normal Thursday.</p>
+          <p class="status" role="status" data-status></p>
           <button class="link-button" type="button" data-replay hidden>Show the chaos again</button>
         </div>
       </div>
+
+      <p class="lead">A menu bar app that tells you which build eats your RAM, which cache fills your disk and which secret lies in your Downloads. Then it helps you fix it. Everything stays on your Mac.</p>
 
       <div class="cta">
         <a class="button" href="https://github.com/maiktv90/carewoche">Get it on GitHub</a>

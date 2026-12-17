@@ -40,7 +40,7 @@ a { color: var(--calm); }
 a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 3px solid var(--calm);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 code { font-family: var(--mono); font-size: .9em; background: #ebe7de; padding: .1em .35em; border-radius: 5px; }
@@ -56,16 +56,20 @@ code { font-family: var(--mono); font-size: .9em; background: #ebe7de; padding: 
 
 .brand { display: flex; gap: 10px; align-items: center; font: 700 17px var(--mono); letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 
-.top nav { display: flex; gap: 22px; align-items: center; }
-.top nav a:not(.button) { color: var(--ink-soft); text-decoration: none; font: 500 14px var(--mono); }
-.top nav a:not(.button):hover { color: var(--ink); }
+.top nav { display: flex; gap: 4px; align-items: center; }
+.nav-icon { display: grid; place-items: center; width: 40px; height: 40px; color: var(--ink-soft); transition: background .15s, color .15s; }
+.nav-icon:hover { background: #ebe7de; color: var(--ink); }
+.nav-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: square; }
+.nav-icon--github { margin-left: 8px; background: var(--ink); color: #fff; }
+.nav-icon--github:hover { background: #000; color: #fff; }
+.nav-icon--github svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 
 .button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 12px 22px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--ink);
   background: var(--ink);
   color: #fff;
@@ -86,10 +90,10 @@ code { font-family: var(--mono); font-size: .9em; background: #ebe7de; padding: 
 .eyebrow::before { content: "$ "; content: "$ " / ""; opacity: .6; }
 .hero h1 { margin: 0; font: 800 clamp(30px, 5vw, 54px)/1.08 var(--mono); letter-spacing: -.045em; }
 .hero h1 span { color: var(--calm); }
-.lead { max-width: 640px; margin: 16px auto 28px; color: var(--ink-soft); font-size: 18px; }
+.lead { max-width: 640px; margin: 10px auto 0; color: var(--ink-soft); font-size: 18px; }
 .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
 
-.stage { max-width: 1040px; margin: 0 auto; }
+.stage { max-width: 1040px; margin: 36px auto 0; }
 .stage__caption { display: flex; gap: 16px; justify-content: center; align-items: baseline; flex-wrap: wrap; min-height: 2.4em; margin-top: 14px; }
 .status { margin: 0; color: var(--ink-soft); font: 14px var(--mono); }
 
@@ -378,7 +382,6 @@ details p { max-width: 720px; margin: 10px 0 0; color: var(--ink-soft); }
 .footer { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; padding: 40px 24px 56px; color: var(--ink-soft); font: 13px var(--mono); }
 
 @media (max-width: 720px) {
-  .top nav a:not(.button) { display: none; }
   .scene { aspect-ratio: 3 / 4; font-size: 10px; }
   .menubar__left { display: none; }
   .window--terminal { --x: 4%; --y: 9%; --w: 86%; }

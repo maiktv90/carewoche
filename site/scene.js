@@ -7,7 +7,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 const autoCalmDelay = 3500;
 const messages = {
-  chaos: "This is a developer Mac on a normal Thursday.",
+  chaos: "",
   calm: "Sorted: ten findings, each one explained, each with a fix.",
 };
 
