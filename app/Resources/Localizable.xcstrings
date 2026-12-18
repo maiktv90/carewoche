@@ -235,12 +235,12 @@
         }
       }
     },
-    "Moved to Trash.": {
+    "Moved to Trash. The space is freed when you empty the Trash.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In den Papierkorb gelegt."
+            "value": "In den Papierkorb gelegt. Der Platz wird frei, sobald du den Papierkorb leerst."
           }
         }
       }

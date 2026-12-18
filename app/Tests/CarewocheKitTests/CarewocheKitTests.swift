@@ -152,3 +152,10 @@ private func placeholders(in format: String) -> [String] {
     #expect(memory.swapUsedBytes == 1 << 30)
     #expect(Format.memory(64 << 30, locale: Locale(identifier: "en_US")) == "64 GB")
 }
+
+@Test func aReportOlderThanAMinuteIsRefreshedWhenTheMenuOpens() {
+    let now = Date(timeIntervalSince1970: 1_000_000)
+    #expect(ReportFreshness.isStale(nil, now: now))
+    #expect(!ReportFreshness.isStale(now.addingTimeInterval(-59), now: now))
+    #expect(ReportFreshness.isStale(now.addingTimeInterval(-61), now: now))
+}
