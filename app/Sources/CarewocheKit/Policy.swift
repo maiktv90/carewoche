@@ -14,6 +14,15 @@ public enum TrashPolicy {
     }
 }
 
+public enum ReportFreshness {
+    public static let maximumAge: TimeInterval = 60
+
+    public static func isStale(_ generatedAt: Date?, now: Date = .now) -> Bool {
+        guard let generatedAt else { return true }
+        return now.timeIntervalSince(generatedAt) > maximumAge
+    }
+}
+
 public enum Format {
     public static func bytes(_ count: Int64, locale: Locale = .autoupdatingCurrent) -> String {
         count.formatted(.byteCount(style: .file).locale(locale))

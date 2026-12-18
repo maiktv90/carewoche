@@ -23,7 +23,7 @@ enum ActionRunner {
                 throw EngineError(message: String(localized: "This location is protected and will not be moved: \(target)"))
             }
             try FileManager.default.trashItem(at: URL(fileURLWithPath: target), resultingItemURL: nil)
-            return String(localized: "Moved to Trash.")
+            return String(localized: "Moved to Trash. The space is freed when you empty the Trash.")
 
         case .quit:
             guard let target = action.target, let pid = pid_t(target) else { return nil }

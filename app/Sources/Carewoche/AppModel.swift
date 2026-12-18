@@ -94,6 +94,11 @@ final class AppModel {
         }
     }
 
+    func refreshIfStale() async {
+        guard ReportFreshness.isStale(report?.generatedAt) else { return }
+        await refresh()
+    }
+
     func refresh() async {
         guard let engine, !isScanning else { return }
         isScanning = true

@@ -41,6 +41,9 @@ struct ContentView: View {
         }
         .padding(14)
         .frame(width: 480, height: 600)
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+            Task { await model.refreshIfStale() }
+        }
     }
 }
 
