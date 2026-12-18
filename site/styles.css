@@ -16,7 +16,6 @@
   --critical: #d6453d;
   --warning: #e08a1e;
   --info: #3d7bd9;
-  --radius: 14px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -43,7 +42,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   border-radius: 0;
 }
 
-code { font-family: var(--mono); font-size: .9em; background: #ebe7de; padding: .1em .35em; border-radius: 5px; }
+code { font-family: var(--mono); font-size: .9em; background: #ebe7de; padding: .1em .35em; }
 
 .top {
   display: flex;
@@ -351,16 +350,17 @@ code { font-family: var(--mono); font-size: .9em; background: #ebe7de; padding: 
 
 .section { max-width: 1040px; margin: 0 auto; padding: 72px 24px; }
 .section h2 { margin: 0 0 14px; font: 700 clamp(24px, 3.4vw, 34px)/1.2 var(--mono); letter-spacing: -.035em; }
-.section__lead { max-width: 680px; margin: 0 0 32px; color: var(--ink-soft); font-size: 18px; }
-.note { color: var(--ink-soft); font-size: 15px; margin-top: 28px; }
+.section h2 { margin-bottom: 32px; }
+.requirements { margin: -20px 0 24px; color: var(--ink-soft); font: 14px var(--mono); }
+.note { margin-top: 32px; font: 14px var(--mono); }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.card { padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.card { display: flex; flex-direction: column; padding: 24px 22px 20px; background: var(--card); }
 .card h3 { margin: 0 0 8px; font: 700 16px var(--mono); }
 .card h3::before { content: "> "; content: "> " / ""; color: var(--calm); }
-.card p { margin: 0 0 14px; color: var(--ink-soft); font-size: 15.5px; }
-.card .example { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--paper); color: var(--ink); font: 12.5px/1.5 var(--mono); }
-.card .example .dot { margin-top: .5em; }
+.card p { margin: 0 0 24px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.5; }
+.card .example { display: flex; gap: 8px; align-items: center; margin: auto 0 0; padding-top: 14px; border-top: 1px dashed var(--line); color: var(--ink); font: 13px var(--mono); white-space: nowrap; }
+.card .example .dot { margin-top: 0; }
 
 .section--trust { background: var(--ink); color: #eef3f1; max-width: none; padding-left: max(24px, calc((100% - 1040px) / 2 + 24px)); padding-right: max(24px, calc((100% - 1040px) / 2 + 24px)); }
 .section--trust .note, .section--trust p { color: #b8c6c1; }
@@ -369,7 +369,7 @@ code { font-family: var(--mono); font-size: .9em; background: #ebe7de; padding: 
 .promise h3 { margin: 0 0 8px; color: #8fe0bf; font: 700 17px var(--mono); }
 .promise p { margin: 0; font-size: 15.5px; }
 
-.code { position: relative; border-radius: var(--radius); background: #16201d; }
+.code { position: relative; background: #16201d; }
 .code pre { margin: 0; padding: 22px 24px; overflow-x: auto; color: #d4efe2; font: 15px/1.7 var(--mono); }
 .code pre code { background: none; padding: 0; }
 .code .button { position: absolute; top: 14px; right: 14px; background: #2d3a36; border-color: #2d3a36; }

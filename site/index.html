@@ -161,30 +161,28 @@
 
     <section id="what" class="section" aria-labelledby="what-title">
       <h2 id="what-title">It knows what a developer Mac is full of</h2>
-      <p class="section__lead">Activity Monitor says <code>java</code>. Carewoche says which Gradle worker, in which project, started by which daemon.</p>
       <div class="cards">
         <article class="card">
           <h3>Processes</h3>
-          <p>What uses CPU and memory, for how long, and what it actually is. Fourteen days of history show who is always busy.</p>
-          <p class="example"><b class="dot dot--warning"></b>Gradle worker (java) uses 7.1 GB RAM in ~/code/shop</p>
+          <p>What eats CPU and RAM, and what it really is.</p>
+          <p class="example"><b class="dot dot--warning"></b>Gradle worker · 7.1 GB</p>
         </article>
         <article class="card">
           <h3>Storage</h3>
-          <p>Build and package caches, Docker leftovers, old JDKs and downloads, with how much each one frees and whether it comes back.</p>
-          <p class="example"><b class="dot dot--warning"></b>Gradle cache uses 11.6 GB</p>
+          <p>Caches, Docker leftovers and old JDKs you can drop.</p>
+          <p class="example"><b class="dot dot--warning"></b>Gradle cache · 11.6 GB</p>
         </article>
         <article class="card">
           <h3>Secrets</h3>
-          <p>Private keys, OAuth client secrets, recovery codes and tokens in shell files. Named by file and line, never by value.</p>
-          <p class="example"><b class="dot dot--critical"></b>NPM_TOKEN in plaintext in ~/.zshrc, line 29</p>
+          <p>Keys and tokens lying around. Found, never read.</p>
+          <p class="example"><b class="dot dot--critical"></b>NPM_TOKEN · ~/.zshrc:29</p>
         </article>
         <article class="card">
-          <h3>Backup and basics</h3>
-          <p>Whether Time Machine runs, FileVault is on and the firewall is up. The boring things that hurt most when they are missing.</p>
+          <h3>Backup</h3>
+          <p>Time Machine, FileVault and the firewall.</p>
           <p class="example"><b class="dot dot--critical"></b>No backup configured</p>
         </article>
       </div>
-      <p class="note">Every finding comes with an action: move to Trash, run the cleanup command after you confirm, show in Finder or copy the command that needs admin rights.</p>
     </section>
 
     <section id="trust" class="section section--trust" aria-labelledby="trust-title">
@@ -192,23 +190,23 @@
       <div class="promises">
         <div class="promise">
           <h3>No network. At all.</h3>
-          <p>The engine contains no network code. A test fails the build if anyone adds it.</p>
+          <p>No network code. A test fails the build if anyone adds it.</p>
         </div>
         <div class="promise">
           <h3>Never reads a secret's value</h3>
-          <p>Key files are recognized by name and never opened. A canary test plants marked secrets and fails if one ever shows up in any output.</p>
+          <p>Key files are recognized by name, never opened.</p>
         </div>
         <div class="promise">
           <h3>Open source, GPL-3.0</h3>
-          <p>Read every line. Every version anyone distributes has to stay open, so a closed fork with tracking is not allowed.</p>
+          <p>Read every line. Every copy has to stay open.</p>
         </div>
       </div>
-      <p class="note"><a href="https://github.com/maiktv90/carewoche/blob/main/SECURITY.md">Read the security guarantees and how each one is enforced</a></p>
+      <p class="note"><a href="https://github.com/maiktv90/carewoche/blob/main/SECURITY.md">SECURITY.md</a></p>
     </section>
 
     <section id="install" class="section" aria-labelledby="install-title">
       <h2 id="install-title">Install</h2>
-      <p class="section__lead">Requires macOS 14 or later, Xcode 16 and Go. Built from source, so macOS does not ask questions about where it came from. Signed releases are on the way.</p>
+      <p class="requirements">macOS 14+ · Xcode 16 · Go</p>
       <div class="code">
         <pre id="install-code"><code>git clone https://github.com/maiktv90/carewoche.git
 cd carewoche
